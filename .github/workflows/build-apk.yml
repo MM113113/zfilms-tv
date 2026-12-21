@@ -1,0 +1,36 @@
+name: Build Zfilms TV APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: Fetch app icon
+        run: |
+          mkdir -p app/src/main/res/drawable
+          curl -sL -o app/src/main/res/drawable/ic_launcher.png https://zfilms.io.vn/assets/brand/favicons/favicon-512x512.png
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk zfilms-tv.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zfilms-tv-apk
+          path: zfilms-tv.apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v1.0.0 --yes --cleanup-tag || true
+          gh release create v1.0.0 zfilms-tv.apk --title "Zfilms TV 1.0.0" --notes "Zfilms cho Google TV / Android TV"

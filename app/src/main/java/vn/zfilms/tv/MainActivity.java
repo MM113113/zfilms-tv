@@ -46,6 +46,7 @@ public class MainActivity extends Activity {
         addTab(bar, "Phim Lẻ", BASE + "/danh-sach/phim-le");
         addTab(bar, "Phim Bộ", BASE + "/danh-sach/phim-bo");
         addTab(bar, "TV Flix", BASE + "/tv");
+        addTab(bar, "Đăng nhập", BASE + "/login");
         Button voice = new Button(this);
         voice.setText("🎤 Tìm bằng giọng nói");
         voice.setTextSize(16);
@@ -116,7 +117,7 @@ public class MainActivity extends Activity {
 
     private void injectCleanup(WebView view) {
         String js = "(function(){"
-                + "var hide=['/radio','/cinema','/library','/login','/gioi-thieu','/chinh-sach-bao-mat','/dieu-khoan-su-dung','/ban-quyen','/upcoming'];"
+                + "var hide=['/radio','/cinema','/library','/gioi-thieu','/chinh-sach-bao-mat','/dieu-khoan-su-dung','/ban-quyen','/upcoming'];"
                 + "document.querySelectorAll('a[href]').forEach(function(a){"
                 + "try{var p=new URL(a.href).pathname;if(hide.indexOf(p)>=0){var el=a.closest('li')||a;el.style.display='none';}}catch(e){}});"
                 + "document.querySelectorAll('header,footer').forEach(function(e){e.style.display='none';});"
